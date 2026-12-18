@@ -13,7 +13,7 @@ A small Firefox extension that tidies your tabs the way Arc does: tabs you have 
 - **When it runs:** on browser startup, when a window gets focus, when you switch tab (debounced by 1.5 s) and once an hour.
 - **Starts paused:** nothing happens until you click **Activate** in the popup. Pause it again the same way.
 
-The popup lists every tab with what will happen to it right now: spared (and why), already unloaded, or its idle time against the chosen delay.
+The popup holds the two controls (activate or pause, and the delay) and a short reminder of these rules.
 
 ## Known limitation: Zen workspaces
 
@@ -39,7 +39,7 @@ This reads the version from `manifest.json` and writes `dist/zen-auto-close-<ver
 
 ## Privacy
 
-Zen Auto Close reads your tab list locally to decide what to close or unload. It sends nothing anywhere, makes no network request and collects no data. Its only stored settings (`armed` and `inactivityHours`) stay in the browser's local extension storage. Permissions: `tabs` (read tab state, close and discard tabs), `alarms` (hourly sweep), `storage` (the two settings).
+Zen Auto Close reads the state of your tabs locally (pinned, last used, playing sound) to decide what to close or unload. It never reads their addresses or titles. It sends nothing anywhere, makes no network request and collects no data. Its only stored settings (`armed` and `inactivityHours`) stay in the browser's local extension storage. Permissions: `alarms` (hourly sweep) and `storage` (the two settings). It does not ask for the `tabs` permission, so it cannot see page addresses or titles.
 
 ## License
 

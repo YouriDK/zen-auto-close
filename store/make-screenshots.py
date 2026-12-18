@@ -2,7 +2,7 @@
 """Génère les visuels de la fiche (store/screenshots/*.png).
 
 Rend le vrai popup de l'extension dans Chrome sans interface, avec une API
-`browser` simulée et des onglets d'exemple : aucun onglet réel n'apparaît.
+`browser` simulée.
 Usage : python3 store/make-screenshots.py
 """
 import json, pathlib, subprocess, sys, tempfile
@@ -11,32 +11,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "store" / "screenshots"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-H = 3600 * 1000
-TABS = [  # (titre, épinglé, inactivité en ms, options)
-    ("Quarterly planning – Docs", False, 0, {"active": True}),
-    ("Lo-fi focus mix – Music", False, 2 * H, {"audible": True}),
-    ("flatMap() – Web docs", False, 3 * H, {}),
-    ("Pull request #482 · api-gateway", False, 14 * H, {}),
-    ("Flights to Lisbon – Search", False, 26 * H, {}),
-    ("How to center a div – Q&A", False, 31 * H, {}),
-    ("Mail – Inbox", True, 20 * H, {"discarded": True}),
-    ("Calendar", True, 15 * H, {}),
-    ("Team chat", True, 40 * 60 * 1000, {}),
-    ("Roadmap – Notes", True, 2 * H, {}),
-]
-
 SHOTS = [  # (fichier, langue, sombre, délai en heures, titre, points)
     ("1-clean-every-morning.png", "en", False, 12, "A clean browser every morning",
      ["Idle tabs close on their own", "Pinned tabs and Essentials always stay", "The tab you are using is never touched"]),
     ("2-pick-your-delay.png", "en", True, 24, "You choose how long tabs live",
-     ["12 hours, 24 hours, 7 days or 30 days", "See what will happen to every tab", "Pause it in one click"]),
+     ["12 hours, 24 hours, 7 days or 30 days", "Clear rules, no surprises", "Pause it in one click"]),
     ("3-fr.png", "fr", False, 12, "Un navigateur propre chaque matin",
      ["Les onglets inactifs se ferment seuls", "Épinglés et Essentials restent toujours", "L'onglet que vous utilisez n'est jamais touché"]),
 ]
 
 MOCK = """<script>
 const MESSAGES = %(messages)s;
-const TABS = %(tabs)s;
 window.browser = {
   i18n: {
     getUILanguage: () => %(lang)s,
@@ -50,12 +35,6 @@ window.browser = {
     },
   },
   storage: { local: { get: async () => ({ armed: true, inactivityHours: %(delay)d }), set: async () => {} } },
-  tabs: {
-    query: async () => TABS.map(([title, pinned, idle, extra], id) => ({
-      id, title, pinned, url: "https://example.com/", lastAccessed: Date.now() - idle,
-      active: false, audible: false, discarded: false, ...extra,
-    })),
-  },
 };
 </script>"""
 
@@ -71,7 +50,7 @@ ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14p
 li{display:flex;gap:14px;align-items:baseline}
 li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%%;background:#ffd66b;transform:translateY(-2px)}
 .card{flex:none;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px #0007,0 0 0 1px #fff2;background:%(cardbg)s}
-iframe{display:block;border:0;width:404px;height:%(frame)dpx}
+iframe{display:block;border:0;width:368px;height:%(frame)dpx}
 </style>
 <div class="text"><div class="brand"><img src="%(icon)s" alt="">Zen Auto Close</div><h1>%(title)s</h1><ul>%(points)s</ul></div>
 <div class="card"><iframe src="popup.html"></iframe></div>"""
@@ -86,8 +65,7 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             tmp = pathlib.Path(tmp)
             messages = json.loads((ROOT / "_locales" / lang / "messages.json").read_text())
-            mock = MOCK % {"messages": json.dumps(messages), "tabs": json.dumps(TABS),
-                           "lang": json.dumps(lang), "delay": delay}
+            mock = MOCK % {"messages": json.dumps(messages), "lang": json.dumps(lang), "delay": delay}
             html = popup.replace('<script src="rules.js">', mock + '<script src="rules.js">')
             html = html.replace("@media (prefers-color-scheme: dark)", "@media all" if dark else "@media not all")
             (tmp / "popup.html").write_text(html)
@@ -95,7 +73,7 @@ def main():
                 (tmp / script).write_text((ROOT / script).read_text())
             (tmp / "icon.svg").write_text((ROOT / "icons" / "icon.svg").read_text())
             (tmp / "page.html").write_text(PAGE % {
-                "title": title, "icon": "icon.svg", "frame": 442,
+                "title": title, "icon": "icon.svg", "frame": 418,
                 "cardbg": "#1c1c1e" if dark else "#fff",
                 "points": "".join(f"<li>{p}</li>" for p in points)})
             subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",

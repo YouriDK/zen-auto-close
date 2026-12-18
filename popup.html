@@ -3,21 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <style>
-      body { width: 380px; margin: 0; padding: 12px; font: 13px system-ui, sans-serif; color: #1c1c1e; background: #fff; }
+      body { width: 340px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, sans-serif; color: #1c1c1e; background: #fff; }
       @media (prefers-color-scheme: dark) { body { color: #f2f2f7; background: #1c1c1e; } }
       header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
       #state { font-weight: 600; }
       button { font: inherit; padding: 5px 10px; border-radius: 6px; border: 1px solid #8884; background: #8882; color: inherit; cursor: pointer; }
-      p.hint { margin: 6px 0 0; opacity: 0.7; }
-      h2 { font-size: 12px; margin: 14px 0 4px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.7; }
-      ul { list-style: none; margin: 0; padding: 0; max-height: 170px; overflow-y: auto; }
-      li { display: flex; gap: 8px; padding: 2px 0; }
-      li .title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      li .note { flex: none; opacity: 0.6; }
-      li.empty { opacity: 0.5; }
-      label.delay { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+      label.delay { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
       select { font: inherit; padding: 3px 6px; border-radius: 6px; border: 1px solid #8884; background: #8882; color: inherit; }
-      p.limit { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid #8883; opacity: 0.7; font-size: 12px; }
+      dl { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #8883; display: flex; flex-direction: column; gap: 9px; }
+      dl div { display: flex; flex-direction: column; gap: 1px; }
+      dt { font-weight: 600; }
+      dd { margin: 0; opacity: 0.75; }
+      p.note { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #8883; opacity: 0.65; font-size: 12px; }
+      p.note + p.note { margin-top: 6px; padding-top: 0; border-top: 0; }
     </style>
   </head>
   <body>
@@ -34,13 +32,15 @@
         <option value="720" data-i18n="delay720"></option>
       </select>
     </label>
-    <p class="hint" data-i18n="hint"></p>
 
-    <h2 id="h-ordinary"></h2>
-    <ul id="ordinary"></ul>
-    <h2 id="h-pinned"></h2>
-    <ul id="pinned"></ul>
-    <p class="limit" data-i18n="zenLimit"></p>
+    <dl>
+      <div><dt data-i18n="ruleClosedLabel"></dt><dd data-i18n="ruleClosedText"></dd></div>
+      <div><dt data-i18n="ruleKeptLabel"></dt><dd data-i18n="ruleKeptText"></dd></div>
+      <div><dt data-i18n="ruleSparedLabel"></dt><dd data-i18n="ruleSparedText"></dd></div>
+    </dl>
+
+    <p class="note" data-i18n="hint"></p>
+    <p class="note" data-i18n="zenLimit"></p>
 
     <script src="rules.js"></script>
     <script src="popup.js"></script>
