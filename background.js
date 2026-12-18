@@ -8,10 +8,10 @@ async function sweep() {
   if (running) return;
   running = true;
   try {
-    const { armed, inactivityHours } = await browser.storage.local.get(["armed", "inactivityHours"]);
+    const { armed, inactivityHours: stored } = await browser.storage.local.get(["armed", "inactivityHours"]);
     if (!armed) return;
     // Relu à chaque passage : un changement de délai s'applique sans rechargement.
-    const thresholdMs = inactivityMs(inactivityHours);
+    const thresholdMs = inactivityMs(stored, await isDevInstall());
 
     const now = Date.now();
     // Zen ne montre à une extension que les onglets de l'espace affiché :

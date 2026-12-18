@@ -2,10 +2,10 @@ const $ = (id) => document.getElementById(id);
 const t = (key) => browser.i18n.getMessage(key);
 
 async function render() {
-  const { armed, inactivityHours } = await browser.storage.local.get(["armed", "inactivityHours"]);
+  const { armed, inactivityHours: stored } = await browser.storage.local.get(["armed", "inactivityHours"]);
   $("state").textContent = armed ? t("stateActive") : t("statePaused");
   $("toggle").textContent = armed ? t("btnPause") : t("btnActivate");
-  $("delay").value = String(inactivityMs(inactivityHours) / 3600000);
+  $("delay").value = String(inactivityHours(stored, devInstall));
 }
 
 $("toggle").addEventListener("click", async () => {
@@ -19,8 +19,20 @@ $("delay").addEventListener("change", async () => {
   render();
 });
 
-document.documentElement.lang = browser.i18n.getUILanguage();
-for (const el of document.querySelectorAll("[data-i18n]")) {
-  el.textContent = t(el.dataset.i18n);
+let devInstall = false;
+
+async function start() {
+  document.documentElement.lang = browser.i18n.getUILanguage();
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    el.textContent = t(el.dataset.i18n);
+  }
+  devInstall = await isDevInstall();
+  if (devInstall) {
+    const option = document.createElement("option");
+    option.value = String(TEST_INACTIVITY_HOURS);
+    option.textContent = t("delayTest");
+    $("delay").prepend(option);
+  }
+  render();
 }
-render();
+start();

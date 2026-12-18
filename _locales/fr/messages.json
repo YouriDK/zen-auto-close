@@ -55,5 +55,8 @@
   },
   "ruleSparedText": {
     "message": "L'onglet affiché, ceux qui jouent du son et ceux qui partagent caméra, micro ou écran."
+  },
+  "delayTest": {
+    "message": "5 minutes (test)"
   }
 }

@@ -55,5 +55,8 @@
   },
   "ruleSparedText": {
     "message": "The tab you are on, tabs playing sound, and tabs sharing your camera, microphone or screen."
+  },
+  "delayTest": {
+    "message": "5 minutes (test)"
   }
 }

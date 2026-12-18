@@ -4,11 +4,27 @@
 const DEFAULT_INACTIVITY_HOURS = 12;
 const INACTIVITY_CHOICES = [12, 24, 168, 720];
 
+// Délai de test (5 minutes), proposé uniquement quand l'extension est chargée
+// à la main depuis about:debugging. Une installation signée l'ignore.
+const TEST_INACTIVITY_HOURS = 5 / 60;
+
+async function isDevInstall() {
+  try {
+    return (await browser.management.getSelf()).installType === "development";
+  } catch (error) {
+    return false;
+  }
+}
+
 // Convertit la valeur stockée (storage.local, clé inactivityHours) en
 // millisecondes. Toute valeur absente ou inattendue retombe sur 12 h.
-function inactivityMs(stored) {
-  const hours = INACTIVITY_CHOICES.includes(stored) ? stored : DEFAULT_INACTIVITY_HOURS;
-  return hours * 60 * 60 * 1000;
+function inactivityHours(stored, allowTest) {
+  if (allowTest && stored === TEST_INACTIVITY_HOURS) return stored;
+  return INACTIVITY_CHOICES.includes(stored) ? stored : DEFAULT_INACTIVITY_HOURS;
+}
+
+function inactivityMs(stored, allowTest) {
+  return inactivityHours(stored, allowTest) * 60 * 60 * 1000;
 }
 
 // Décide du sort d'un onglet. Un onglet épinglé (Essentials et dossiers de Zen
