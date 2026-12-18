@@ -8,15 +8,17 @@ async function sweep() {
   if (running) return;
   running = true;
   try {
-    const { armed } = await browser.storage.local.get("armed");
+    const { armed, inactivityHours } = await browser.storage.local.get(["armed", "inactivityHours"]);
     if (!armed) return;
+    // Relu à chaque passage : un changement de délai s'applique sans rechargement.
+    const thresholdMs = inactivityMs(inactivityHours);
 
     const now = Date.now();
     // Zen ne montre à une extension que les onglets de l'espace affiché :
     // chaque passage ne nettoie donc que cet espace.
     const tabs = await browser.tabs.query({});
     for (const tab of tabs) {
-      const verdict = classify(tab, now);
+      const verdict = classify(tab, now, thresholdMs);
       if (!verdict.due) continue;
       try {
         if (verdict.kind === "pinned") {

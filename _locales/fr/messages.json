@@ -1,0 +1,59 @@
+{
+  "extName": { "message": "Zen Auto Close" },
+  "extDescription": { "message": "Ferme les onglets ordinaires inactifs et décharge les onglets épinglés, comme Arc. Conçu pour Zen." },
+  "statePaused": { "message": "Nettoyage en pause" },
+  "stateActive": { "message": "Nettoyage actif" },
+  "btnActivate": { "message": "Activer" },
+  "btnPause": { "message": "Mettre en pause" },
+  "delayLabel": { "message": "Fermer après" },
+  "delay12": { "message": "12 heures" },
+  "delay24": { "message": "24 heures" },
+  "delay168": { "message": "7 jours" },
+  "delay720": { "message": "30 jours" },
+  "hint": { "message": "Nettoyage à l'ouverture de Zen, au changement d'espace ou d'onglet, et une fois par heure." },
+  "zenLimit": {
+    "message": "Zen ne montre aux extensions que les onglets de l'espace affiché : chaque espace est nettoyé quand vous y êtes."
+  },
+  "headingOrdinary": {
+    "message": "Onglets ordinaires : fermés à l'échéance ($count$)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "headingPinned": {
+    "message": "Onglets épinglés : déchargés, jamais fermés ($count$)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "none": { "message": "Aucun" },
+  "untitled": { "message": "(sans titre)" },
+  "timeNow": { "message": "à l'instant" },
+  "timeMinutes": {
+    "message": "$n$ min",
+    "placeholders": { "n": { "content": "$1" } }
+  },
+  "timeHours": {
+    "message": "$n$ h",
+    "placeholders": { "n": { "content": "$1" } }
+  },
+  "timeDays": {
+    "message": "$n$ j",
+    "placeholders": { "n": { "content": "$1" } }
+  },
+  "sparedActive": { "message": "épargné : affiché" },
+  "sparedAudible": { "message": "épargné : joue du son" },
+  "sparedSharing": { "message": "épargné : partage caméra, micro ou écran" },
+  "alreadyUnloaded": { "message": "déjà déchargé" },
+  "idleWaiting": {
+    "message": "inactif $idle$ sur $limit$",
+    "placeholders": {
+      "idle": { "content": "$1" },
+      "limit": { "content": "$2" }
+    }
+  },
+  "idleWillClose": {
+    "message": "inactif $idle$ · sera fermé",
+    "placeholders": { "idle": { "content": "$1" } }
+  },
+  "idleWillUnload": {
+    "message": "inactif $idle$ · sera déchargé",
+    "placeholders": { "idle": { "content": "$1" } }
+  }
+}

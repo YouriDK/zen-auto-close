@@ -1,8 +1,14 @@
 {
   "manifest_version": 2,
-  "name": "Zen Auto Close",
-  "version": "1.0.1",
-  "description": "Ferme les onglets ordinaires inactifs et décharge les onglets épinglés, comme Arc.",
+  "name": "__MSG_extName__",
+  "version": "1.1.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "homepage_url": "https://github.com/YouriDK/zen-auto-close",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "zen-auto-close@ychoucoutou.dev",
@@ -26,7 +32,8 @@
     ]
   },
   "browser_action": {
-    "default_title": "Zen Auto Close",
+    "default_title": "__MSG_extName__",
+    "default_icon": "icons/icon.svg",
     "default_popup": "popup.html"
   }
 }

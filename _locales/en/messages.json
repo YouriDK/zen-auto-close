@@ -1,0 +1,59 @@
+{
+  "extName": { "message": "Zen Auto Close" },
+  "extDescription": { "message": "Closes idle ordinary tabs and unloads idle pinned tabs, like Arc. Built for Zen." },
+  "statePaused": { "message": "Cleanup paused" },
+  "stateActive": { "message": "Cleanup active" },
+  "btnActivate": { "message": "Activate" },
+  "btnPause": { "message": "Pause" },
+  "delayLabel": { "message": "Close after" },
+  "delay12": { "message": "12 hours" },
+  "delay24": { "message": "24 hours" },
+  "delay168": { "message": "7 days" },
+  "delay720": { "message": "30 days" },
+  "hint": { "message": "Runs when Zen starts, when you switch space or tab, and once an hour." },
+  "zenLimit": {
+    "message": "Zen only shows extensions the tabs of the current space, so each space is cleaned while you are in it."
+  },
+  "headingOrdinary": {
+    "message": "Ordinary tabs: closed when due ($count$)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "headingPinned": {
+    "message": "Pinned tabs: unloaded, never closed ($count$)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "none": { "message": "None" },
+  "untitled": { "message": "(untitled)" },
+  "timeNow": { "message": "just now" },
+  "timeMinutes": {
+    "message": "$n$ min",
+    "placeholders": { "n": { "content": "$1" } }
+  },
+  "timeHours": {
+    "message": "$n$ h",
+    "placeholders": { "n": { "content": "$1" } }
+  },
+  "timeDays": {
+    "message": "$n$ d",
+    "placeholders": { "n": { "content": "$1" } }
+  },
+  "sparedActive": { "message": "spared: shown" },
+  "sparedAudible": { "message": "spared: playing sound" },
+  "sparedSharing": { "message": "spared: sharing camera, mic or screen" },
+  "alreadyUnloaded": { "message": "already unloaded" },
+  "idleWaiting": {
+    "message": "idle $idle$ of $limit$",
+    "placeholders": {
+      "idle": { "content": "$1" },
+      "limit": { "content": "$2" }
+    }
+  },
+  "idleWillClose": {
+    "message": "idle $idle$ · will close",
+    "placeholders": { "idle": { "content": "$1" } }
+  },
+  "idleWillUnload": {
+    "message": "idle $idle$ · will unload",
+    "placeholders": { "idle": { "content": "$1" } }
+  }
+}

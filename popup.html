@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <style>
@@ -15,6 +15,9 @@
       li .title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       li .note { flex: none; opacity: 0.6; }
       li.empty { opacity: 0.5; }
+      label.delay { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+      select { font: inherit; padding: 3px 6px; border-radius: 6px; border: 1px solid #8884; background: #8882; color: inherit; }
+      p.limit { margin: 10px 0 0; padding-top: 8px; border-top: 1px solid #8883; opacity: 0.7; font-size: 12px; }
     </style>
   </head>
   <body>
@@ -22,12 +25,22 @@
       <span id="state"></span>
       <button id="toggle"></button>
     </header>
-    <p class="hint" id="hint"></p>
+    <label class="delay">
+      <span data-i18n="delayLabel"></span>
+      <select id="delay">
+        <option value="12" data-i18n="delay12"></option>
+        <option value="24" data-i18n="delay24"></option>
+        <option value="168" data-i18n="delay168"></option>
+        <option value="720" data-i18n="delay720"></option>
+      </select>
+    </label>
+    <p class="hint" data-i18n="hint"></p>
 
     <h2 id="h-ordinary"></h2>
     <ul id="ordinary"></ul>
     <h2 id="h-pinned"></h2>
     <ul id="pinned"></ul>
+    <p class="limit" data-i18n="zenLimit"></p>
 
     <script src="rules.js"></script>
     <script src="popup.js"></script>
