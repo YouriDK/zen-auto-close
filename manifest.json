@@ -1,0 +1,32 @@
+{
+  "manifest_version": 2,
+  "name": "Zen Auto Close",
+  "version": "1.0.1",
+  "description": "Ferme les onglets ordinaires inactifs et décharge les onglets épinglés, comme Arc.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "zen-auto-close@ychoucoutou.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "tabs",
+    "alarms",
+    "storage"
+  ],
+  "background": {
+    "scripts": [
+      "rules.js",
+      "background.js"
+    ]
+  },
+  "browser_action": {
+    "default_title": "Zen Auto Close",
+    "default_popup": "popup.html"
+  }
+}
